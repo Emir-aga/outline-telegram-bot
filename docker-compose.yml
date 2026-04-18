@@ -1,0 +1,15 @@
+services:
+  bot:
+    # Build container image from local Dockerfile.
+    build: .
+    # Fixed readable container name.
+    container_name: outline-telegram-bot
+    # Restart bot automatically unless stopped manually.
+    restart: unless-stopped
+    # Load runtime variables from .env file.
+    env_file:
+      - .env
+    # Persist DB and logs on host machine.
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
